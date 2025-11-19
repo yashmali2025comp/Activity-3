@@ -1,91 +1,46 @@
 #include <stdio.h>
-#include <string.h>
-
-#define MAX_BOOKS 100
-
-struct Book {
-    char title[100];
-    char author[100];
-    char category[50];
-    char grade;
-    int priority;
-};
-
-// Function to assign grade and priority based on category
-void assignGrade(struct Book *b) {
-    if (strcmp(b->category, "Knowledgeable") == 0) {
-        b->grade = 'A';
-        b->priority = 1;
-    } else if (strcmp(b->category, "Storytelling") == 0) {
-        b->grade = 'B';
-        b->priority = 2;
-    } else if (strcmp(b->category, "Biographies") == 0) {
-        b->grade = 'C';
-        b->priority = 3;
-    } else if (strcmp(b->category, "Magazines") == 0) {
-        b->grade = 'D';
-        b->priority = 4;
-    } else if (strcmp(b->category, "Comics") == 0) {
-        b->grade = 'E';
-        b->priority = 5;
-    } else {
-        b->grade = 'F';
-        b->priority = 6;
-    }
-}
-
-// Sort books by priority (ascending)
-void sortBooks(struct Book books[], int n) {
-    struct Book temp;
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = 0; j < n - i - 1; j++) {
-            if (books[j].priority > books[j + 1].priority) {
-                temp = books[j];
-                books[j] = books[j + 1];
-                books[j + 1] = temp;
-            }
-        }
-    }
-}
-
-// Display books
-void displayBooks(struct Book books[], int n) {
-    printf("\nLibrary Book List (Sorted by Priority):\n");
-    printf("Title\t\tAuthor\t\tCategory\tGrade\n");
-    for (int i = 0; i < n; i++) {
-        printf("%-15s %-15s %-15s %c\n", books[i].title, books[i].author, books[i].category, books[i].grade);
-    }
-}
 
 int main() {
-    struct Book books[MAX_BOOKS];
-    int n;
+    char title[100], author[100], category[50];
+    char grade;
 
-    printf("Enter number of books: ");
-    scanf("%d", &n);
-    getchar(); // consume newline
+    printf("Enter Book Title: ");
+    scanf(" %[^\n]", title);    
 
-    for (int i = 0; i < n; i++) {
-        printf("\nEnter details for Book %d:\n", i + 1);
-        printf("Title: ");
-        fgets(books[i].title, sizeof(books[i].title), stdin);
-        books[i].title[strcspn(books[i].title, "\n")] = '\0';
+    printf("Enter Author Name: ");
+    scanf(" %[^\n]", author);   
 
-        printf("Author: ");
-        fgets(books[i].author, sizeof(books[i].author), stdin);
-        books[i].author[strcspn(books[i].author, "\n")] = '\0';
+    printf("Enter Category (Knowledgeable / Storytelling / Biographies / Magazines / Comics): ");
+    scanf(" %[^\n]", category);  
 
-        printf("Category (Knowledgeable/Storytelling/Biographies/Magazines/Comics): ");
-        fgets(books[i].category, sizeof(books[i].category), stdin);
-        books[i].category[strcspn(books[i].category, "\n")] = '\0';
-
-        assignGrade(&books[i]);
+    
+    if (category[0] == 'K' || category[0] == 'k') {
+        grade = 'A';
+    }
+    else if (category[0] == 'S' || category[0] == 's') {
+        grade = 'B';
+    }
+    else if (category[0] == 'B' || category[0] == 'b') {
+        grade = 'C';
+    }
+    else if (category[0] == 'M' || category[0] == 'm') {
+        grade = 'D';
+    }
+    else if (category[0] == 'C' || category[0] == 'c') {
+        grade = 'E';
+    }
+    else {
+        grade = 'F';
     }
 
-    sortBooks(books, n);
-    displayBooks(books, n);
+    printf("\n--- BOOK DETAILS ---\n");
+    printf("Title: %s\n", title);
+    printf("Author: %s\n", author);
+    printf("Category: %s\n", category);
+    printf("Grade: %c\n", grade);
 
     return 0;
 }
+
 
 
