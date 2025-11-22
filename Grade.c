@@ -1,8 +1,9 @@
+// Online C compiler to run C program online
 #include <stdio.h>
 
 int main() {
     char title[100], author[100], category[50];
-    char grade;
+    char column;
 
     printf("Enter Book Title: ");
     scanf(" %[^\n]", title);    
@@ -15,32 +16,31 @@ int main() {
 
     
     if (category[0] == 'K' || category[0] == 'k') {
-        grade = 'A';
+        column = 'A';
     }
     else if (category[0] == 'S' || category[0] == 's') {
-        grade = 'B';
+        column = 'B';
     }
     else if (category[0] == 'B' || category[0] == 'b') {
-        grade = 'C';
+        column = 'C';
     }
     else if (category[0] == 'M' || category[0] == 'm') {
-        grade = 'D';
+        column = 'D';
     }
     else if (category[0] == 'C' || category[0] == 'c') {
-        grade = 'E';
+        column = 'E';
     }
     else {
-        grade = 'F';
+        column = 'F';
     }
 
     printf("\n--- BOOK DETAILS ---\n");
     printf("Title: %s\n", title);
     printf("Author: %s\n", author);
     printf("Category: %s\n", category);
-    printf("Grade: %c\n", grade);
+    printf("column: %c\n", column);
 
     return 0;
 }
-
 
 
